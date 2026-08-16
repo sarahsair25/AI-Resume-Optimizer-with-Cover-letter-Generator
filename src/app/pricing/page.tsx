@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useUser } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
+import { captureEvent } from "@/lib/analytics";
 
 const plans = [
   {
@@ -70,6 +71,9 @@ export default function Pricing() {
   const [loading, setLoading] = useState<string | null>(null);
 
   const handleCheckout = async (plan: "premium" | "credit") => {
+    // Track upgrade initiation
+    captureEvent('premium_upgrade_started', { plan });
+
     if (!isSignedIn) {
       router.push("/sign-in?redirect_url=/pricing");
       return;
@@ -109,9 +113,9 @@ export default function Pricing() {
       <header className="border-b border-slate-200 bg-white sticky top-0 z-50">
         <nav className="container mx-auto flex items-center justify-between px-4 py-4">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-bold text-white text-sm">R</div>
-            <span className="text-xl font-bold text-slate-900">
-              ResuMatch AI
+            <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center font-black text-white text-xl">R</div>
+            <span className="text-xl font-black text-slate-900 tracking-tighter">
+              ResuMatch <span className="text-indigo-600">AI</span>
             </span>
           </div>
           <div className="flex items-center gap-6">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { captureEvent } from "@/lib/analytics";
 import type { ResumeData } from "@/lib/export-resume";
 
 interface ExportButtonsProps {
@@ -41,6 +42,9 @@ export default function ExportButtons({ resumeData, className = "" }: ExportButt
       a.click();
       URL.revokeObjectURL(url);
       a.remove();
+
+      // Track export
+      captureEvent('export_downloaded', { format });
     } catch (error) {
       console.error("Export error:", error);
       alert("Failed to download resume. Please try again.");

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageViewTracker from '@/components/PageViewTracker';
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
@@ -21,14 +22,16 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col">
+    <>
+      <PageViewTracker page="landing" />
+      <main className="flex min-h-screen flex-col">
       {/* Navigation */}
       <header className="border-b border-gray-100 sticky top-0 bg-white/80 backdrop-blur-md z-50">
-        <nav className="container mx-auto flex items-center justify-between px-4 py-4">
+        <nav className="container mx-auto flex items-center justify-between px-4 py-5">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-bold text-white">R</div>
-            <span className="text-xl font-bold text-slate-900">
-              ResuMatch AI
+            <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center font-black text-white text-xl">R</div>
+            <span className="text-xl font-black text-slate-900 tracking-tighter">
+              ResuMatch <span className="text-indigo-600">AI</span>
             </span>
           </div>
           <div className="flex items-center gap-6 text-sm font-medium">
@@ -75,5 +78,6 @@ export default function Home() {
         </div>
       </footer>
     </main>
+    </>
   );
 }
