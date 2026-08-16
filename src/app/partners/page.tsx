@@ -2,15 +2,36 @@ import React from 'react';
 import Link from 'next/link';
 import { Target, Users, BarChart3, CheckCircle2, ArrowRight, Mail } from 'lucide-react';
 import { Metadata } from 'next';
+import { JsonLd } from '@/components/JsonLd';
+
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://resumatch.ai";
 
 export const metadata: Metadata = {
   title: 'ResuMatch AI for Career Coaches & Bootcamps',
   description: 'Scale your career coaching business with AI-powered resume optimization for your clients.',
+  openGraph: {
+    title: 'ResuMatch AI for Career Coaches & Bootcamps',
+    description: 'Scale your career coaching business with AI-powered resume optimization for your clients.',
+    type: 'website',
+    url: `${siteUrl}/partners`,
+  },
 };
 
 export default function PartnersPage() {
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "ResuMatch AI for Career Coaches & Bootcamps",
+    serviceType: "AI resume optimization platform",
+    description:
+      "Scale your career coaching business with AI-powered resume optimization for your clients.",
+    provider: { "@type": "Organization", name: "ResuMatch AI", url: siteUrl },
+    url: `${siteUrl}/partners`,
+  };
+
   return (
     <main className="min-h-screen bg-white">
+      <JsonLd data={serviceJsonLd} />
       {/* Navigation */}
       <header className="border-b border-gray-100 sticky top-0 bg-white/80 backdrop-blur-md z-50">
         <nav className="container mx-auto flex items-center justify-between px-4 py-4">
