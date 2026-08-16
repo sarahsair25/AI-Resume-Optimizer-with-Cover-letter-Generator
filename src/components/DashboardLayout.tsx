@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Sidebar from './Sidebar';
 import ReferralModal from './ReferralModal';
+import OnboardingModal from './OnboardingModal';
 import { BrowserExtension } from './BrowserExtension';
 
 interface DashboardLayoutProps {
@@ -43,6 +44,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, page
         </div>
       </main>
 
+      <OnboardingModal />
       <ReferralModal isOpen={isReferralOpen} onClose={() => setIsReferralOpen(false)} />
       <BrowserExtension />
     </div>

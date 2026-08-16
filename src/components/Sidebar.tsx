@@ -1,12 +1,13 @@
 import React from "react";
 import Link from "next/link";
 import { captureEvent } from "@/lib/analytics";
+import { LayoutDashboard, History, FileText, Settings, Gift, LogOut, Zap } from 'lucide-react';
 
 const navItems = [
-  { label: "Dashboard", icon: "🏠", href: "/dashboard" },
-  { label: "Analysis History", icon: "📋", href: "/history" },
-  { label: "Cover Letters", icon: "✉️", href: "/history#cover-letters" },
-  { label: "Settings", icon: "⚙️", href: "/dashboard/settings" },
+  { label: "Dashboard", icon: <LayoutDashboard size={20} />, href: "/dashboard" },
+  { label: "Analysis History", icon: <History size={20} />, href: "/history" },
+  { label: "Cover Letters", icon: <FileText size={20} />, href: "/history#cover-letters" },
+  { label: "Settings", icon: <Settings size={20} />, href: "/dashboard/settings" },
 ];
 
 interface SidebarProps {
@@ -20,66 +21,68 @@ export const Sidebar: React.FC<SidebarProps> = ({ onReferClick }) => {
   };
 
   return (
-    <aside className="w-64 h-screen bg-slate-900 text-white flex flex-col fixed left-0 top-0 z-20">
-      <div className="p-6">
-        <Link href="/dashboard" className="flex items-center gap-3 mb-10">
-          <div className="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center font-bold text-white">
+    <aside className="w-64 h-screen bg-slate-950 text-white flex flex-col fixed left-0 top-0 z-20 border-r border-slate-800">
+      <div className="p-8">
+        <Link href="/dashboard" className="flex items-center gap-3 mb-12">
+          <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center font-black text-white text-xl shadow-lg shadow-indigo-500/20">
             R
           </div>
-          <span className="text-xl font-extrabold tracking-tight">
+          <span className="text-xl font-black tracking-tighter">
             ResuMatch <span className="text-indigo-400">AI</span>
           </span>
         </Link>
 
-        <nav className="space-y-2">
+        <nav className="space-y-1">
           {navItems.map((item) => (
             <Link
               key={item.label}
               href={item.href}
-              className="flex items-center gap-3 px-4 py-3 rounded-xl transition-colors text-slate-400 hover:bg-slate-800 hover:text-white"
+              className="flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all text-slate-400 hover:bg-white/5 hover:text-white group"
               onClick={() => captureEvent('nav_item_clicked', { label: item.label })}
             >
-              <span className="text-lg">{item.icon}</span>
-              <span className="font-medium">{item.label}</span>
+              <span className="transition-transform group-hover:scale-110">{item.icon}</span>
+              <span className="font-bold text-sm">{item.label}</span>
             </Link>
           ))}
           <button
             onClick={handleReferClick}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-colors text-slate-400 hover:bg-slate-800 hover:text-white text-left"
+            className="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all text-slate-400 hover:bg-white/5 hover:text-white group text-left"
           >
-            <span className="text-lg">🎁</span>
-            <span className="font-medium">Refer & Earn</span>
+            <span className="transition-transform group-hover:scale-110 text-amber-400"><Gift size={20} /></span>
+            <span className="font-bold text-sm">Refer & Earn</span>
           </button>
         </nav>
       </div>
 
-      <div className="mt-auto p-6 space-y-4">
-        <div className="p-4 bg-slate-800 rounded-xl">
-          <p className="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2">
+      <div className="mt-auto p-6">
+        <div className="p-5 bg-gradient-to-br from-indigo-600 to-violet-700 rounded-2xl shadow-xl shadow-indigo-950/50 relative overflow-hidden group">
+          <Zap className="absolute -right-4 -top-4 w-24 h-24 text-white/10 rotate-12 transition-transform group-hover:scale-110" />
+          <p className="text-[10px] font-black text-indigo-200 uppercase tracking-[0.2em] mb-2 relative z-10">
             Free Plan
           </p>
-          <p className="text-sm text-slate-300 mb-3">
-            Upgrade for unlimited optimizations.
+          <p className="text-sm font-bold text-white mb-4 leading-tight relative z-10">
+            Get unlimited analyses and priority support.
           </p>
           <Link
             href="/pricing"
-            className="block w-full py-2 bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold rounded-lg transition-colors text-center"
+            className="block w-full py-2.5 bg-white text-indigo-600 text-xs font-black rounded-xl transition-all hover:bg-indigo-50 text-center relative z-10 shadow-sm"
             onClick={() => captureEvent('upgrade_clicked', { source: 'sidebar' })}
           >
             Upgrade Now
           </Link>
         </div>
 
-        <div className="flex items-center gap-3 p-2">
-          <div className="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center text-lg">
+        <div className="mt-6 flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group">
+          <div className="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center text-lg font-bold border border-slate-700 group-hover:border-slate-500 transition-colors">
             👤
           </div>
           <div className="overflow-hidden">
-            <p className="text-sm font-bold truncate">Signed in</p>
+            <p className="text-sm font-bold truncate">User Account</p>
             <Link
               href="/sign-out"
-              className="text-xs text-slate-500 hover:text-white transition-colors"
+              className="text-[10px] font-bold text-slate-500 hover:text-indigo-400 transition-colors uppercase tracking-widest flex items-center gap-1"
             >
+              <LogOut size={10} />
               Sign out
             </Link>
           </div>

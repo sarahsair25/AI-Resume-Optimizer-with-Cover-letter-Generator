@@ -8,14 +8,17 @@ import MatchScore from "@/components/MatchScore";
 import BulletRewriter from "@/components/BulletRewriter";
 import CoverLetterGenerator from "@/components/CoverLetterGenerator";
 import ExportButtons from "@/components/ExportButtons";
+import PageViewTracker from "@/components/PageViewTracker";
+import { captureEvent } from "@/lib/analytics";
 import { AnalysisResponse, UploadResponse, ParseResponse } from "@/types/api";
 
 import TestimonialRequest from "@/components/TestimonialRequest";
-
+import SuccessStoryBanner from "@/components/SuccessStoryBanner";
 import JobMatches from "@/components/JobMatches";
 
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<"optimizer" | "cover-letter" | "job-matches">("optimizer");
+  const [isSuccessStoryMode, setIsSuccessStoryMode] = useState(false);
   const [resumeBullets, setResumeBullets] = useState<string[]>([]);
   const [resumeText, setResumeText] = useState("");
   const [resumeId, setResumeId] = useState("");
@@ -89,6 +92,13 @@ export default function Dashboard() {
       setAnalysisResult(result);
       setStep("result");
 
+      // Track analysis completion
+      captureEvent('analysis_completed', { 
+        score: result.score,
+        matchedKeywords: result.matchedKeywords?.length || 0,
+        missingKeywords: result.missingKeywords?.length || 0,
+      });
+
       // Referral system trigger: track number of analyses
       const analysisCount = parseInt(localStorage.getItem("resumatch_analysis_count") || "0") + 1;
       localStorage.setItem("resumatch_analysis_count", analysisCount.toString());
@@ -111,7 +121,7 @@ export default function Dashboard() {
 
   return (
     <DashboardLayout pageTitle={step === "input" ? "Analyze Resume" : "Analysis Results"}>
-      {step === "input" ? (
+      <PageViewTracker page="dashboard" properties={{ step }} />{step === "input" ? (
         <div className="max-w-5xl mx-auto space-y-10">
           <div className="text-center mb-10">
             <h2 className="text-3xl font-bold text-slate-900 mb-4">Start your optimization</h2>
@@ -229,55 +239,64 @@ export default function Dashboard() {
           </div>
 
           {activeTab === "optimizer" ? (
-            <div className="grid lg:grid-cols-3 gap-8">
-              <div className="lg:col-span-1 space-y-6">
-                {analysisResult && (
-                  <MatchScore 
-                    score={analysisResult.score} 
-                    categories={[
-                      { label: "Keyword Match", value: analysisResult.scoreBreakdown?.keywordMatch ?? analysisResult.score },
-                      { label: "Relevance", value: analysisResult.scoreBreakdown?.relevance ?? Math.min(100, analysisResult.score + 5) },
-                      { label: "Impact", value: analysisResult.scoreBreakdown?.impact ?? Math.max(0, analysisResult.score - 10) },
-                      { label: "Formatting", value: analysisResult.scoreBreakdown?.formatting ?? 95 }
-                    ]}
-                  />
-                )}
-                
-                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                  <h3 className="text-sm font-bold text-slate-900 mb-4 uppercase tracking-wider">Keywords</h3>
-                  <div className="space-y-4">
-                    <div>
-                      <p className="text-[10px] font-bold text-emerald-600 uppercase mb-2">Matched</p>
-                      <div className="flex flex-wrap gap-2">
-                        {analysisResult?.matchedKeywords.map(kw => (
-                          <span key={kw} className="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs rounded-md border border-emerald-100 font-medium">
-                            ✓ {kw}
-                          </span>
-                        ))}
+            <div className="space-y-8">
+              {analysisResult && (
+                <SuccessStoryBanner 
+                  score={analysisResult.score} 
+                  onShareSuccess={() => setIsSuccessStoryMode(true)} 
+                />
+              )}
+              
+              <div className="grid lg:grid-cols-3 gap-8">
+                <div className="lg:col-span-1 space-y-6">
+                  {analysisResult && (
+                    <MatchScore 
+                      score={analysisResult.score} 
+                      categories={[
+                        { label: "Keyword Match", value: analysisResult.scoreBreakdown?.keywordMatch ?? analysisResult.score },
+                        { label: "Relevance", value: analysisResult.scoreBreakdown?.relevance ?? Math.min(100, analysisResult.score + 5) },
+                        { label: "Impact", value: analysisResult.scoreBreakdown?.impact ?? Math.max(0, analysisResult.score - 10) },
+                        { label: "Formatting", value: analysisResult.scoreBreakdown?.formatting ?? 95 }
+                      ]}
+                    />
+                  )}
+                  
+                  <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 className="text-sm font-bold text-slate-900 mb-4 uppercase tracking-wider">Keywords</h3>
+                    <div className="space-y-4">
+                      <div>
+                        <p className="text-[10px] font-bold text-emerald-600 uppercase mb-2">Matched</p>
+                        <div className="flex flex-wrap gap-2">
+                          {analysisResult?.matchedKeywords.map(kw => (
+                            <span key={kw} className="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs rounded-md border border-emerald-100 font-medium">
+                              ✓ {kw}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-bold text-rose-500 uppercase mb-2">Missing</p>
-                      <div className="flex flex-wrap gap-2">
-                        {analysisResult?.missingKeywords.map(kw => (
-                          <span key={kw} className="px-2 py-1 bg-rose-50 text-rose-700 text-xs rounded-md border border-rose-100 font-medium">
-                            + {kw}
-                          </span>
-                        ))}
+                      <div>
+                        <p className="text-[10px] font-bold text-rose-500 uppercase mb-2">Missing</p>
+                        <div className="flex flex-wrap gap-2">
+                          {analysisResult?.missingKeywords.map(kw => (
+                            <span key={kw} className="px-2 py-1 bg-rose-50 text-rose-700 text-xs rounded-md border border-rose-100 font-medium">
+                              + {kw}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="lg:col-span-2 space-y-6">
-                <BulletRewriter initialBullets={resumeBullets} />
-                
-                <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
-                  <h3 className="text-lg font-bold text-slate-900 mb-4">Summary Assessment</h3>
-                  <p className="text-slate-600 leading-relaxed italic">
-                    {analysisResult?.summary || analysisResult?.suggestions?.[0] || "Your resume shows strong alignment with the technical requirements, but could benefit from more quantifiable achievements in the bullet points."}
-                  </p>
+                <div className="lg:col-span-2 space-y-6">
+                  <BulletRewriter initialBullets={resumeBullets} />
+                  
+                  <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 className="text-lg font-bold text-slate-900 mb-4">Summary Assessment</h3>
+                    <p className="text-slate-600 leading-relaxed italic">
+                      {analysisResult?.summary || analysisResult?.suggestions?.[0] || "Your resume shows strong alignment with the technical requirements, but could benefit from more quantifiable achievements in the bullet points."}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -291,8 +310,8 @@ export default function Dashboard() {
             </div>
           )}
 
-          <div className="max-w-4xl mx-auto pt-12 pb-8">
-            <TestimonialRequest />
+          <div id="testimonial-section" className="max-w-4xl mx-auto pt-12 pb-8">
+            <TestimonialRequest isSuccessStory={isSuccessStoryMode} />
           </div>
         </div>
       )}
