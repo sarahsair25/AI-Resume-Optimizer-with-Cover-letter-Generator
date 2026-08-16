@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageViewTracker from '@/components/PageViewTracker';
+import { JsonLd, organizationJsonLd, softwareApplicationJsonLd } from "@/components/JsonLd";
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
@@ -8,6 +9,8 @@ import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 import Link from "next/link";
+
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://resumatch.ai";
 
 export const metadata: Metadata = {
   title: "ResuMatch AI — Optimize Your Resume for ATS",
@@ -24,6 +27,8 @@ export default function Home() {
   return (
     <>
       <PageViewTracker page="landing" />
+      <JsonLd data={organizationJsonLd(siteUrl)} />
+      <JsonLd data={softwareApplicationJsonLd(siteUrl)} />
       <main className="flex min-h-screen flex-col">
       {/* Navigation */}
       <header className="border-b border-gray-100 sticky top-0 bg-white/80 backdrop-blur-md z-50">
