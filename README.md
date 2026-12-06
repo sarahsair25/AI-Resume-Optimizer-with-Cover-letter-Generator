@@ -4,7 +4,7 @@
 A React app on the Claude API that compares a resume to a job description, reports a match score and keyword gaps, and drafts an editable cover letter, using Claude Haiku to extract text from PDF resumes.
 
 > **Make your resume fit the job.**
-> Paste your resume and a job description — get a match score, keyword gaps, stronger bullets, missing skills, a rewritten resume, and a tailored cover letter. All in seconds.
+> Paste your resume and a job description  and get a match score, keyword gaps, stronger bullets, missing skills, a rewritten resume, and a tailored cover letter. All in seconds.
 
 ![Made with React](https://img.shields.io/badge/Made%20with-React-61DAFB?style=flat&logo=react)
 ![Powered by Claude](https://img.shields.io/badge/Powered%20by-Claude%20AI-14B8A6?style=flat)
