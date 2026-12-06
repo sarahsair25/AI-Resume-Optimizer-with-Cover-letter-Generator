@@ -1,6 +1,7 @@
 <img width="951" height="894" alt="resumeAi cover letter" src="https://github.com/user-attachments/assets/9ed16eed-0f19-4c9e-98cf-ccd8fb9a609e" />
 
 # 🎯 AI Resume Optimizer and Cover letter
+A React app on the Claude API that compares a resume to a job description, reports a match score and keyword gaps, and drafts an editable cover letter, using Claude Haiku to extract text from PDF resumes.
 
 > **Make your resume fit the job.**
 > Paste your resume and a job description — get a match score, keyword gaps, stronger bullets, missing skills, a rewritten resume, and a tailored cover letter. All in seconds.
