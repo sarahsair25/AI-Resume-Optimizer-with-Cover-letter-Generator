@@ -16,13 +16,13 @@ A React app on the Claude API that compares a resume to a job description, repor
 ## Features
 
 ### Resume Optimizer
-- **Upload or paste your resume** — supports PDF and plain text
-- **ATS keyword matching** — instantly see what's missing vs. what you have
-- **Match score (0–100)** — broken down across 4 categories: keyword match, relevance, impact, and formatting
-- **Bullet point rewrites** — AI rewrites weak bullets into strong, impact-driven ones
-- **Missing skills detection** — flags qualifications you haven't highlighted
-- **One-click auto-apply** — applies all improvements directly to your resume
-- **Copy to clipboard** — grab your updated resume instantly
+- **Upload or paste your resume** : supports PDF and plain text
+- **ATS keyword matching** : instantly see what's missing vs. what you have
+- **Match score (0–100)** : broken down across 4 categories: keyword match, relevance, impact, and formatting
+- **Bullet point rewrites** :AI rewrites weak bullets into strong, impact-driven ones
+- **Missing skills detection** : flags qualifications you haven't highlighted
+- **One-click auto-apply** : applies all improvements directly to your resume
+- **Copy to clipboard** —:rab your updated resume instantly
 
 ### Cover Letter Generator
 - Generates a tailored, professional cover letter from your resume + job description
